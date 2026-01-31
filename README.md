@@ -48,8 +48,15 @@ The user interface is designed to prevent accidental engagement:
 ## 5. Conclusion
 QR-Guard effectively closes the security gap inherent in standard mobile QR scanning. By converting an opaque, trustworthy interaction into a transparent, verified transaction, it empowers users to navigate the physical-digital bridge with confidence. It transforms the mobile device from a vulnerable target into a hardened security endpoint.
 
+## 6. Screenshots and Demo
+<img width="551" height="1020" alt="image" src="https://github.com/user-attachments/assets/6a176019-3ae2-4a7b-b420-28f2c03fd7f2" />
+<img width="567" height="1015" alt="image" src="https://github.com/user-attachments/assets/c4f1ea80-9379-4b48-8f1e-f893d5ffffb5" />
+<img width="570" height="1006" alt="image" src="https://github.com/user-attachments/assets/8aabd6aa-b4a8-4000-bf57-b38274bb5595" />
 
-6. How to run the app
+Youtube Demo Link -
+https://youtube.com/shorts/_bbs-hEurA0?si=Ks8AUlVLHVrAarol
+
+## 7. How to run the app
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).

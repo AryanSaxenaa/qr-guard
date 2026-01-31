@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-nati
 import { useRouter } from 'expo-router';
 import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
+import { Ionicons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
@@ -11,6 +12,7 @@ export default function Scanner() {
     const [permission, requestPermission] = useCameraPermissions();
     const router = useRouter();
     const [scanned, setScanned] = useState(false);
+    const [torch, setTorch] = useState(false);
     const scanLineY = useSharedValue(0);
 
     useEffect(() => {
@@ -49,6 +51,7 @@ export default function Scanner() {
             <CameraView
                 style={StyleSheet.absoluteFill}
                 facing="back"
+                enableTorch={torch}
                 onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
                 barcodeScannerSettings={{
                     barcodeTypes: ["qr"],
@@ -58,14 +61,14 @@ export default function Scanner() {
             {/* Overlay */}
             <View className="flex-1 justify-center items-center">
                 {/* Top Glass Panel */}
-                <View className="absolute top-12 px-6">
+                <View className="absolute top-16 px-6">
                     <BlurView intensity={20} tint="dark" style={{ overflow: 'hidden', borderRadius: 999, borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1 }}>
                         <View className="px-6 py-3 flex-row items-center gap-3 bg-[#0f0f23]/70">
                             <View className="relative w-3 h-3 justify-center items-center">
                                 <View className="absolute w-full h-full bg-[#0A84FF] rounded-full opacity-75" />
                                 <View className="w-2 h-2 bg-[#0A84FF] rounded-full" />
                             </View>
-                            <Text className="text-white text-sm font-bold">Shield Active: Scanning</Text>
+                            <Text className="text-white text-sm font-bold">Shield Active: Scanner Ready</Text>
                         </View>
                     </BlurView>
                 </View>
@@ -84,7 +87,17 @@ export default function Scanner() {
                 </View>
 
                 <View className="mt-8">
-                    <Text className="text-[#0A84FF] font-bold tracking-[0.15em] uppercase text-sm">Analyzing Video Feed...</Text>
+                    <Text className="text-[#0A84FF] font-bold tracking-[0.15em] uppercase text-sm">Align QR Code</Text>
+                </View>
+
+                {/* Bottom Control */}
+                <View className="absolute bottom-12 flex-row gap-6">
+                    <TouchableOpacity
+                        onPress={() => setTorch(!torch)}
+                        className="w-12 h-12 rounded-full border border-white/20 items-center justify-center bg-[#0f0f23]/50"
+                    >
+                        <Ionicons name={torch ? "flash" : "flash-off"} size={20} color="white" />
+                    </TouchableOpacity>
                 </View>
 
             </View>
